@@ -27,7 +27,8 @@ $tables = [
         title VARCHAR(200) NOT NULL,
         description TEXT,
         event_type ENUM('administrative', 'training') NOT NULL,
-        event_date DATE NOT NULL,
+        from_date DATE NOT NULL,
+        to_date DATE NOT NULL,
         event_time TIME NOT NULL,
         location VARCHAR(200),
         user_id INT NOT NULL,
@@ -44,8 +45,7 @@ foreach ($tables as $sql) {
 // Create default admin user (username: admin, password: admin123)
 $adminCheck = $conn->query("SELECT id FROM users WHERE username='admin'");
 if ($adminCheck->num_rows == 0) {
-    $hashedPass = password_hash('admin123', PASSWORD_DEFAULT);
-    $conn->query("INSERT INTO users (username, password, role) VALUES ('admin', '$hashedPass', 'admin')");
+    $conn->query("INSERT INTO users (username, password, role) VALUES ('admin', 'admin123', 'admin')");
 }
 
 $conn->close();

@@ -41,6 +41,7 @@ $events = $stmt->fetchAll();
                 <a href="add_event.php">Add Event</a>
                 <a href="admin.php">Admin Panel</a>
                 <a href="users.php">Manage Users</a>
+                <a href="change_password.php">Change Password</a>
                 <a href="logout.php">Logout (<?php echo $_SESSION['username']; ?>)</a>
             </nav>
         </div>
@@ -56,7 +57,8 @@ $events = $stmt->fetchAll();
                         <tr>
                             <th>Title</th>
                             <th>Type</th>
-                            <th>Date</th>
+                            <th>From Date</th>
+                            <th>To Date</th>
                             <th>Time</th>
                             <th>Location</th>
                             <th>Submitted By</th>
@@ -69,7 +71,8 @@ $events = $stmt->fetchAll();
                             <tr>
                                 <td><?php echo htmlspecialchars($event['title']); ?></td>
                                 <td><span class="badge badge-<?php echo $event['event_type']; ?>"><?php echo ucfirst($event['event_type']); ?></span></td>
-                                <td><?php echo date('M d, Y', strtotime($event['event_date'])); ?></td>
+                                <td><?php echo date('M d, Y', strtotime($event['from_date'])); ?></td>
+                                <td><?php echo date('M d, Y', strtotime($event['to_date'])); ?></td>
                                 <td><?php echo date('h:i A', strtotime($event['event_time'])); ?></td>
                                 <td><?php echo htmlspecialchars($event['location']); ?></td>
                                 <td><?php echo htmlspecialchars($event['username']); ?></td>

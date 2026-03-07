@@ -21,9 +21,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         if ($stmt->fetch()) {
             $error = 'Username already exists';
         } else {
-            $hashedPass = password_hash($password, PASSWORD_DEFAULT);
             $stmt = $pdo->prepare("INSERT INTO users (username, password, role) VALUES (?, ?, ?)");
-            if ($stmt->execute([$username, $hashedPass, $role])) {
+            if ($stmt->execute([$username, $password, $role])) {
                 $success = 'User added successfully!';
             }
         }
@@ -54,6 +53,7 @@ $users = $stmt->fetchAll();
                 <a href="add_event.php">Add Event</a>
                 <a href="admin.php">Admin Panel</a>
                 <a href="users.php">Manage Users</a>
+                <a href="change_password.php">Change Password</a>
                 <a href="logout.php">Logout (<?php echo $_SESSION['username']; ?>)</a>
             </nav>
         </div>

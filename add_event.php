@@ -13,13 +13,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $title = $_POST['title'];
     $description = $_POST['description'];
     $event_type = $_POST['event_type'];
-    $event_date = $_POST['event_date'];
+    $from_date = $_POST['from_date'];
+    $to_date = $_POST['to_date'];
     $event_time = $_POST['event_time'];
     $location = $_POST['location'];
     
-    $stmt = $pdo->prepare("INSERT INTO events (title, description, event_type, event_date, event_time, location, user_id) VALUES (?, ?, ?, ?, ?, ?, ?)");
+    $stmt = $pdo->prepare("INSERT INTO events (title, description, event_type, from_date, to_date, event_time, location, user_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
     
-    if ($stmt->execute([$title, $description, $event_type, $event_date, $event_time, $location, $_SESSION['user_id']])) {
+    if ($stmt->execute([$title, $description, $event_type, $from_date, $to_date, $event_time, $location, $_SESSION['user_id']])) {
         $success = 'Event submitted successfully! Waiting for admin approval.';
     } else {
         $error = 'Failed to submit event.';
@@ -44,6 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <a href="admin.php">Admin Panel</a>
                     <a href="users.php">Manage Users</a>
                 <?php endif; ?>
+                <a href="change_password.php">Change Password</a>
                 <a href="logout.php">Logout (<?php echo $_SESSION['username']; ?>)</a>
             </nav>
         </div>
@@ -82,8 +84,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 </div>
                 
                 <div class="form-group">
-                    <label>Event Date</label>
-                    <input type="date" name="event_date" required>
+                    <label>From Date</label>
+                    <input type="date" name="from_date" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>To Date</label>
+                    <input type="date" name="to_date" required>
                 </div>
                 
                 <div class="form-group">
